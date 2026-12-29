@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#14161c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Leitor de HQ</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#14161c;color:#eef0f4;font:15px system-ui,sans-serif}
+button,.btn{background:#262a35;color:inherit;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+button[aria-pressed=true],.primary{background:#ffd23f;color:#14161c;font-weight:600}
+[hidden]{display:none!important}
+#shelf{height:100%;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 30px}
+#shelf h1{margin:0 0 16px;font-size:26px}
+#books{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:20px}
+.book{cursor:pointer}.book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#262a35}
+.book span{display:block;font-size:13px;overflow-wrap:anywhere}.book small{color:#9aa1b1}
+.book button{padding:4px 8px;font-size:12px;margin-top:4px}
+#reader{position:fixed;inset:0;background:#000}
+#view{width:100%;height:100%;display:block;touch-action:none}
+.bar{position:fixed;left:0;right:0;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px;background:#14161ce8;flex-wrap:wrap}
+#top{top:0;padding-top:calc(8px + env(safe-area-inset-top))}#bottom{bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#info{font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
+#seek{width:100%}
+#msg{position:fixed;top:45%;left:16px;right:16px;text-align:center;background:#262a35;padding:14px;border-radius:10px}
+</style></head><body>
+<main id="shelf">
+  <h1>Leitor de HQ</h1>
+  <label class="btn primary">Abrir HQ (PDF, CBR, CBZ)<input id="file" type="file" accept=".pdf,.cbr,.cbz,.rar,.zip" hidden></label>
+  <div id="books"></div>
+</main>
+<section id="reader" hidden>
+  <canvas id="view"></canvas>
+  <div class="bar" id="top">
+    <button id="back">Estante</button>
+    <button data-mode="page">Página</button><button data-mode="panel">Quadro</button><button data-mode="balloon">Balão</button>
+    <button id="manga" aria-pressed="false">Mangá</button>
+  </div>
+  <div class="bar" id="bottom">
+    <input id="seek" type="range" min="1" value="1" aria-label="Página">
+    <button id="prev">Anterior</button><span id="info"></span><button id="next">Próximo</button>
+  </div>
+</section>
+<div id="msg" hidden></div>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="detect.js"></script>
+<script src="app.js"></script>
+</body></html>
